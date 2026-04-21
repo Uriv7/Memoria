@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #080c16;
+  --s1: #0d1422;
+  --s2: #121c30;
+  --s3: #172238;
+  --s4: #1c2a44;
+  --bdr: rgba(255,255,255,.07);
+  --bdr2: rgba(255,255,255,.13);
+  --gold: #f2c044;
+  --g2: rgba(242,192,68,.11);
+  --gb: rgba(242,192,68,.42);
+  --teal: #30ddc8;
+  --t2: rgba(48,221,200,.1);
+  --violet: #a78bfa;
+  --v2: rgba(167,139,250,.12);
+  --text: #ddd8ce;
+  --sub: #7e96b4;
+  --dim: #3e5474;
+  --dim2: #283b56;
+  --green: #4ade82;
+  --gn2: rgba(74,222,130,.1);
+  --amber: #fb923c;
+  --am2: rgba(251,146,60,.1);
+  --red: #f87171;
+  --r2: rgba(248,113,113,.1);
+  --blue: #60a5fa;
+  --b2: rgba(96,165,250,.1);
+  --sw: 220px;
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'DM Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--s4); border-radius: 4px; }
+
+/* ── Animations ── */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:translateY(0) } }
+@keyframes fadeIn   { from { opacity:0 } to { opacity:1 } }
+@keyframes spin     { to { transform: rotate(360deg) } }
+@keyframes float    { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
+@keyframes pulse    { 0%,100% { opacity:.5 } 50% { opacity:1 } }
+@keyframes scaleIn  { from { opacity:0; transform:scale(.94) } to { opacity:1; transform:scale(1) } }
+
+.fu  { animation: fadeUp .45s ease both; }
+.fi  { animation: fadeIn .3s ease both; }
+.si  { animation: scaleIn .4s cubic-bezier(.23,1,.32,1) both; }
+
+/* ── 3-D Card Flip ── */
+.persp { perspective: 1400px; }
+.card3d {
+  transform-style: preserve-3d;
+  transition: transform .62s cubic-bezier(.23,1,.32,1);
+  width: 100%; height: 100%;
+  position: relative; cursor: pointer;
+}
+.card3d.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 22px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px; text-align: center;
+}
+.face.back { transform: rotateY(180deg); }
+
+/* ── Navigation ── */
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px; border: none;
+  cursor: pointer; font-family: var(--font-sans);
+  font-size: 13px; font-weight: 600;
+  transition: all .18s; background: transparent;
+  color: var(--dim); width: 100%; text-align: left;
+}
+.nav-item:hover  { background: var(--s2); color: var(--sub); }
+.nav-item.active { background: var(--g2); color: var(--gold); }
+
+/* ── Rating buttons ── */
+.rate-btn {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 5px;
+  padding: 14px 8px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--bdr);
+  background: rgba(255,255,255,.025);
+  transition: all .18s; font-family: var(--font-sans); width: 100%;
+}
+.rate-btn:active { transform: scale(.95); }
+.rb-again:hover { background: var(--r2);  border-color: rgba(248,113,113,.35); transform: translateY(-2px); }
+.rb-hard:hover  { background: var(--am2); border-color: rgba(251,146,60,.35);  transform: translateY(-2px); }
+.rb-good:hover  { background: var(--gn2); border-color: rgba(74,222,130,.35);  transform: translateY(-2px); }
+.rb-easy:hover  { background: var(--g2);  border-color: var(--gb);             transform: translateY(-2px); }
+
+/* ── Forms ── */
+.inp {
+  width: 100%; background: var(--s2);
+  border: 1px solid var(--bdr2); border-radius: 10px;
+  padding: 11px 15px; color: var(--text);
+  font-size: 14px; font-family: var(--font-sans);
+  outline: none; transition: border-color .2s;
+}
+.inp:focus { border-color: var(--gb); }
+.inp::placeholder { color: var(--dim); }
+
+/* ── Drop zone ── */
+.drop-zone {
+  border: 2px dashed var(--bdr2); border-radius: 16px;
+  padding: 40px 24px; text-align: center;
+  cursor: pointer; transition: all .2s; background: var(--s1);
+}
+.drop-zone.over   { border-color: var(--gold); background: var(--g2); }
+.drop-zone.filled { border-color: rgba(74,222,130,.5); background: rgba(74,222,130,.04); cursor: default; }
+
+/* ── Sidebar + Mobile ── */
+.sidebar {
+  width: var(--sw); background: var(--s1);
+  border-right: 1px solid var(--bdr);
+  display: flex; flex-direction: column;
+  padding: 24px 14px; gap: 3px;
+  flex-shrink: 0; position: sticky; top: 0;
+  height: 100vh; overflow: auto;
+}
+.mob-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  height: 62px; background: var(--s1);
+  border-top: 1px solid var(--bdr); z-index: 100; padding: 0 6px;
+}
+.mob-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px;
+  border: none; background: transparent; cursor: pointer;
+  color: var(--dim); font-family: var(--font-sans);
+  font-size: 10px; font-weight: 600;
+  padding: 8px 4px; border-radius: 8px; transition: color .18s;
+}
+.mob-btn.active { color: var(--gold); }
+
+/* ── Delete button ── */
+.del-btn {
+  background: none; border: 1px solid var(--bdr);
+  border-radius: 8px; color: var(--dim);
+  cursor: pointer; padding: 9px 10px;
+  font-size: 16px; line-height: 1;
+  transition: all .18s; flex-shrink: 0;
+}
+.del-btn:hover { color: var(--red); border-color: rgba(248,113,113,.35); }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .sidebar { display: none !important; }
+  .mob-nav { display: flex !important; }
+  .main-area { padding-bottom: 70px !important; }
+}
